@@ -36,7 +36,12 @@ export async function GET(request: NextRequest) {
         await supabase.from("profiles").insert({ id: data.user.id, nombre });
       }
 
-      const redirectTo = next ? new URL(next, request.url) : new URL("/", request.url);
+      // request.nextUrl.origin (not request.url) respects X-Forwarded-Host/
+      // Proto — request.url reflects the literal socket this Node process
+      // is bound to (localhost:3031), which nginx never exposes to clients.
+      const redirectTo = next
+        ? new URL(next, request.nextUrl.origin)
+        : new URL("/", request.nextUrl.origin);
       return NextResponse.redirect(redirectTo);
     }
   }
