@@ -14,6 +14,6 @@
 - Requiere lógica para trackear "desde el último cierre de guardia" — no es trivial, necesita un marcador de "guardia cerrada" en algún lado (nueva tabla o campo).
 - No tiene validación de que sea necesario — nadie pidió esto todavía, es una hipótesis de una segunda opinión, no de Caro.
 
-**Context:** Ver design doc completo en `~/.gstack/projects/lab-stock/zeta-master-design-20260701-001736.md`, sección "What Makes This Cool" y Next Steps #9. Quedó explícitamente fuera del MVP (Approach B elegido) para no construir features sin validar el núcleo primero.
+**Context:** Quedó explícitamente fuera del MVP (Approach B elegido) para no construir features sin validar el núcleo primero.
 
 **Depends on / blocked by:** Validar el MVP actual (dashboard + registrar movimiento + pedidos) con uso real de Caro antes de considerar esto — no tiene sentido diseñar el trigger de "cierre de guardia" sin saber si el ritmo real de turnos lo justifica.

@@ -43,4 +43,3 @@ next-env.d.ts
 # secrets
 secrets_do_not_upload.txt
 *.swp
-.gstack/
